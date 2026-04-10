@@ -1,0 +1,11 @@
+.env
+raw/
+output/
+progress.json
+enrich_progress.json
+cookies.json
+node_modules/
+GO
+debug_*.png
+debug_*.js
+*.log
