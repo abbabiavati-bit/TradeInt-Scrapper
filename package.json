@@ -7,7 +7,15 @@
     "start":   "node run.js",
     "inspect": "node run.js --inspect",
     "clean":   "node run.js --clean",
-    "status":  "node run.js --status"
+    "status":  "node run.js --status",
+    "scrape:turkey":       "node scrape_category.js --category all",
+    "scrape:agricultural": "node scrape_category.js --category agricultural",
+    "scrape:machinery":    "node scrape_category.js --category machinery",
+    "scrape:steel":        "node scrape_category.js --category steel",
+    "scrape:chemicals":    "node scrape_category.js --category chemicals",
+    "scrape:marble":       "node scrape_category.js --category marble",
+    "clean:turkey":        "node clean_categories.js --category all",
+    "status:turkey":       "node scrape_category.js --status"
   },
   "keywords": [],
   "author": "",

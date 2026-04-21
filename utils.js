@@ -50,4 +50,46 @@ function jitter(baseMs, spreadMs) {
   return baseMs + (Math.random() * 2 - 1) * spreadMs;
 }
 
-module.exports = { loadProgress, saveProgress, appendRawRows, sleep, jitter };
+// ─── Category-aware progress (for Turkey multi-category scraper) ─────────────
+
+function categoryProgressFile(categoryKey) {
+  return path.join(__dirname, `progress_turkey_${categoryKey}.json`);
+}
+
+function loadCategoryProgress(categoryKey) {
+  const file = categoryProgressFile(categoryKey);
+  if (fs.existsSync(file)) {
+    try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch {}
+  }
+  return {
+    date: new Date().toISOString().slice(0, 10),
+    rowsToday: 0,
+    completedChapters: [],
+    inProgressChapter: null,
+    inProgressBatch: 0,
+    inProgressPage: 0,
+    totalRows: 0,
+  };
+}
+
+function saveCategoryProgress(categoryKey, progress) {
+  fs.writeFileSync(categoryProgressFile(categoryKey), JSON.stringify(progress, null, 2));
+}
+
+function loadGlobalDailyRows() {
+  const today = new Date().toISOString().slice(0, 10);
+  let total = 0;
+  const files = fs.readdirSync(__dirname).filter(f => f.startsWith('progress_turkey_') && f.endsWith('.json'));
+  for (const f of files) {
+    try {
+      const p = JSON.parse(fs.readFileSync(path.join(__dirname, f), 'utf8'));
+      if (p.date === today) total += (p.rowsToday || 0);
+    } catch {}
+  }
+  return total;
+}
+
+module.exports = {
+  loadProgress, saveProgress, appendRawRows, sleep, jitter,
+  loadCategoryProgress, saveCategoryProgress, loadGlobalDailyRows,
+};
